@@ -1,0 +1,80 @@
+@startuml DiagramUMLTacoYTaqueriaRomanEmilianoAmbrizMuro
+
+skinparam classAttributeIconSize 0
+
+class Taqueria {
+  + {static} scanner: Scanner
+  + {static} main(args: String[]): void
+  + {static} eliminarTacoPorId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, idEliminar: int): void
+  + {static} buscarTacoPorId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, idBuscar: int): void
+  + {static} buscarTacoPorNombreOtipo(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, nombreBuscar: String): void
+  + {static} mostrarOrdenes(matrizDeOrdenes: ArrayList<ArrayList<Taco>>): void
+  + {static} calcularTotal(matrizDeOrdenes: ArrayList<ArrayList<Taco>>): void
+  + {static} actualizarId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>): void
+  + {static} agregarTaco(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, numeroOrden: int, nuevoTaco: Taco): void
+}
+
+class Taco {
+  - id: int
+  - tipoTortilla: String
+  - tieneCebolla: boolean
+  - tieneSalsa: boolean
+  - precio: double
+  
+  + Taco(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean)
+  + Taco(tipoTortilla: String)
+  + Taco()
+  
+  + getId(): int
+  + setId(id: int): void
+  + getTipoTortilla(): String
+  + setTipoTortilla(tipoTortilla: String): void
+  + getPrecio(): double
+  + setPrecio(precio: double): void
+  + isTieneCebolla(): boolean
+  + setTieneCebolla(tieneCebolla: boolean): void
+  + isTieneSalsa(): boolean
+  + setTieneSalsa(tieneSalsa: boolean): void
+  
+  + agregarSalsa(): void
+  + quitarCebolla(): void
+  + mostrarDescripcion(): void
+}
+
+class Pastor {
+  - tienePiña: boolean
+  - tipoAdobo: String
+  
+  + Pastor(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, tienePiña: boolean, tipoAdobo: String)
+  + getTienePiña(): boolean
+  + agregarPiña(): void
+  + getTipoAdobo(): String
+  + mostrarDescripcion(): void
+}
+
+class Carnitas {
+  - parteCarnitas: String
+  
+  + Carnitas(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, parteCarnitas: String)
+  + getParteCarnitas(): String
+  + cambiarParteCarnitas(parteCarnitas: String): void
+  + mostrarDescripcion(): void
+}
+
+class Campechano {
+  - combinacion: String
+  
+  + Campechano(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, combinacion: String)
+  + cambiarCombinacion(combinacion: String): void
+  + mostrarDescripcion(): void
+}
+
+' Relación de Agregación: Taqueria maneja listas anidadas (ArrayList de ArrayList) de Taco
+Taqueria "1" o-- "*" Taco : "gestiona a través de\nmatrizDeOrdenes (ArrayList)"
+
+' Relaciones de Herencia (extends)
+Pastor --|> Taco
+Carnitas --|> Taco
+Campechano --|> Taco
+
+@enduml

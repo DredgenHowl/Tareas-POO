@@ -39,6 +39,8 @@ class Taco {
   + agregarSalsa(): void
   + quitarCebolla(): void
   + mostrarDescripcion(): void
+
+  +prepararTaco(): void
 }
 
 class Pastor {
@@ -50,15 +52,23 @@ class Pastor {
   + agregarPiña(): void
   + getTipoAdobo(): String
   + mostrarDescripcion(): void
+  +prepararTaco(): void
+  +servir(): void
+  +agregarComplemento(complemento: String): void
+  +empacar(): void
 }
 
 class Carnitas {
-  - parteCarnitas: String
+  - parte: String
   
-  + Carnitas(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, parteCarnitas: String)
-  + getParteCarnitas(): String
-  + cambiarParteCarnitas(parteCarnitas: String): void
+  + Carnitas(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, parte: String)
+  + getParte(): String
+  + cambiarParte(parteCarnitas: String): void
   + mostrarDescripcion(): void
+  +prepararTaco(): void
+  +servir(): void
+  +agregarComplemento(complemento: String): void
+  +empacar(): void
 }
 
 class Campechano {
@@ -67,6 +77,10 @@ class Campechano {
   + Campechano(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, combinacion: String)
   + cambiarCombinacion(combinacion: String): void
   + mostrarDescripcion(): void
+  +prepararTaco(): void
+  +servir(): void
+  +agregarComplemento(complemento: String): void
+  +empacar(): void
 }
 
 ' Relación de Agregación: Taqueria maneja listas anidadas (ArrayList de ArrayList) de Taco
@@ -76,5 +90,15 @@ Taqueria "1" o-- "*" Taco : "gestiona a través de\nmatrizDeOrdenes (ArrayList)"
 Pastor --|> Taco
 Carnitas --|> Taco
 Campechano --|> Taco
+
+interface Servible <<interface>>{
+  +servir(): void
+  +agregarComplemento(complemento: String): void
+  +empacar(): void
+}
+
+Pastor --|> Servible
+Carnitas --|> Servible
+Campechano --|> Servible
 
 @enduml

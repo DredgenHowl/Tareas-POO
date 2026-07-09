@@ -1,6 +1,6 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
-public class Taco {
+public abstract class Taco {// La clase abstracta de Taco
 
     private int id;
     private String tipoTortilla;
@@ -16,33 +16,16 @@ public class Taco {
         this.tieneSalsa = tieneSalsa;
     }
 
-    //Sobrecarga del Constructor
-    public Taco(String tipoTortilla){
-        this.id = 0;
-        this.tipoTortilla = tipoTortilla;
-        this.precio = 0;
-        this.tieneCebolla = false;
-        this.tieneSalsa = false;
-    }
-
-    //Sobrecarrga del Consrtuctor: Constructor vacio
-    public Taco() {
-        this.id = 0;
-        this.tipoTortilla = "";
-        this.precio = 0;
-        this.tieneCebolla = false;
-        this.tieneSalsa = false;
-    }
-
     // GET: función de consultar datos (Getters)
-    public int getId(){
+    public int getId() {
         return id;
     }
+
     public String getTipoTortilla() {
         return tipoTortilla;
     }
 
-    public double getPrecio(){
+    public double getPrecio() {
         return precio;
     }
 
@@ -50,38 +33,37 @@ public class Taco {
         return tieneCebolla;
     }
 
-    public boolean isTieneSalsa(){
+    public boolean isTieneSalsa() {
         return tieneSalsa;
     }
 
-    //Note: Método para establecer/modificar un Id (Setters)
+    // Note: Método para establecer/modificar un Id (Setters)
     public void setId(int id) {
         this.id = id;
     }
 
-    public void setTipoTortilla(String tipoTortilla){
-        this.tipoTortilla=tipoTortilla;
+    public void setTipoTortilla(String tipoTortilla) {
+        this.tipoTortilla = tipoTortilla;
     }
 
-    public void setPrecio(double precio){
-        this.precio=precio;
+    public void setPrecio(double precio) {
+        this.precio = precio;
     }
 
     public void setTieneCebolla(boolean tieneCebolla) {
         this.tieneCebolla = tieneCebolla;
     }
 
-
     public void setTieneSalsa(boolean tieneSalsa) {
         this.tieneSalsa = tieneSalsa;
     }
 
     // M{etodos:Cambian el estado del objeto
-    public void agregarSalsa() {//método para agregar salsa
+    public void agregarSalsa() {// método para agregar salsa
         this.tieneSalsa = true;
     }
 
-    public void quitarCebolla() {//método para quitar cebolla
+    public void quitarCebolla() {// método para quitar cebolla
         this.tieneCebolla = false;
     }
 
@@ -94,4 +76,5 @@ public class Taco {
         System.out.println("----------------------------------------------------");
     }
 
+    public abstract void prepararTaco();
 }

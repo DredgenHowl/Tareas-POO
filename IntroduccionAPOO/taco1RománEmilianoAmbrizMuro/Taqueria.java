@@ -26,13 +26,7 @@ public class Taqueria {
 
         // Llenado de la orden 1
         orden1.add(new Pastor(1, "Maiz", 25, false, true, true, "Normal"));
-        orden1.add(new Taco());
-        orden1.get(1).setId(2);
-        orden1.get(1).setTipoTortilla("Maiz");
-        orden1.get(1).setPrecio(25);
-        orden1.get(1).setTieneCebolla(false);
-        orden1.get(1).setTieneSalsa(true);
-        orden1.add(new Campechano(3, "Maiz", 25, false, false, "Bistec con Chorizo"));
+        orden1.add(new Carnitas(2, "Maiz", 25, false, true, "Costilla"));
 
         // Llenado de la orden 2
         orden2.add(new Pastor(4, "Maiz", 25, true, false, true, "Normal"));
@@ -65,6 +59,19 @@ public class Taqueria {
         matrizDeOrdenes.add(orden4);
         matrizDeOrdenes.add(orden5);
         matrizDeOrdenes.add(orden6);
+
+        // Llamado de Métodos
+        eliminarTacoPorId(matrizDeOrdenes, 2);
+        mostrarOrdenes(matrizDeOrdenes);
+
+        buscarTacoPorId(matrizDeOrdenes, 4);
+        buscarTacoPorNombreOtipo(matrizDeOrdenes, "Pastor");
+
+        calcularTotal(matrizDeOrdenes);
+
+        agregarTaco(matrizDeOrdenes, 2, new Pastor(0, "Maiz", 25, true, true, true, "Normal"));
+        actualizarId(matrizDeOrdenes);
+        mostrarOrdenes(matrizDeOrdenes);
     }
 
     // Método para eliminar un taco dentro de la matriz
@@ -103,58 +110,9 @@ public class Taqueria {
     public static void buscarTacoPorNombreOtipo(ArrayList<ArrayList<Taco>> matrizDeOrdenes, String nombreBuscar) {
         for (int i = 0; i < matrizDeOrdenes.size(); i++) {
             for (int j = 0; j < matrizDeOrdenes.get(i).size(); j++) {
-                if (matrizDeOrdenes.get(i).get(j).getClass().getSimpleName().equalsIgnoreCase(nombreBuscar)) {// Cómo ya
-                                                                                                              // no
-                                                                                                              // tengo
-                                                                                                              // una
-                                                                                                              // variable
-                                                                                                              // para el
-                                                                                                              // nombre
-                                                                                                              // del
-                                                                                                              // taco
-                                                                                                              // cómo
-                                                                                                              // tal o
-                                                                                                              // para el
-                                                                                                              // relleno
-                                                                                                              // o algo
-                                                                                                              // que
-                                                                                                              // describa
-                                                                                                              // explicitamente
-                                                                                                              // su tipo
-                                                                                                              // de
-                                                                                                              // taco,
-                                                                                                              // porque
-                                                                                                              // lo
-                                                                                                              // quité
-                                                                                                              // debído
-                                                                                                              // a que
-                                                                                                              // ya no
-                                                                                                              // es tan
-                                                                                                              // necesario
-                                                                                                              // dentro
-                                                                                                              // del
-                                                                                                              // constructor,
-                                                                                                              // porque
-                                                                                                              // en la
-                                                                                                              // propia
-                                                                                                              // herencia
-                                                                                                              // de los
-                                                                                                              // tacos
-                                                                                                              // ya te
-                                                                                                              // dice
-                                                                                                              // que
-                                                                                                              // taco
-                                                                                                              // es.
-                                                                                                              // Entonces
-                                                                                                              // para
-                                                                                                              // "completar"
-                                                                                                              // esa
-                                                                                                              // parte
-                                                                                                              // utilizo
-                                                                                                              // "getClass()"
-                                                                                                              // y
-                                                                                                              // "getSimpleName()"
+                if (matrizDeOrdenes.get(i).get(j).getClass().getSimpleName().equalsIgnoreCase(nombreBuscar)) {
                     System.out.println("Taco encontrado");
+                    matrizDeOrdenes.get(i).get(j).mostrarDescripcion();
                 }
             }
         }
@@ -169,6 +127,7 @@ public class Taqueria {
             System.out.println("--------------------------------------------------");
             for (int j = 0; j < matrizDeOrdenes.get(i).size(); j++) {
                 System.out.println("Taco no. " + (j + 1));
+                matrizDeOrdenes.get(i).get(j).prepararTaco();
                 matrizDeOrdenes.get(i).get(j).mostrarDescripcion();
             }
         }

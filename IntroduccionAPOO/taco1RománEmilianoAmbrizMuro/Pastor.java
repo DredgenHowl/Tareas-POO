@@ -8,7 +8,7 @@ public class Pastor extends Taco implements Servible {
 
     public Pastor(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
             boolean tienePiña, String tipoAdobo) {
-        super(id, tipoTortilla, precio, tieneCebolla, tieneSalsa);
+        super(id, tipoTortilla, precio, tieneCebolla, tieneSalsa, "Pastor");
         this.tienePiña = tienePiña;
         this.tipoAdobo = tipoAdobo;
     }
@@ -27,12 +27,11 @@ public class Pastor extends Taco implements Servible {
 
     @Override
     public void mostrarDescripcion() {
-        System.out.println("----------------------------------");
         System.out.println("Tipo de relleno: Pastor");
         super.mostrarDescripcion();
         System.out.println("Tiene Piña?: " + (tienePiña ? "si" : "no"));
         System.out.println("Tipo de Adobo: " + tipoAdobo);
-        System.out.println("----------------------------------");
+        System.out.println();
     }
 
     @Override

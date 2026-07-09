@@ -6,17 +6,24 @@ public abstract class Taco {// La clase abstracta de Taco
     private String tipoTortilla;
     private boolean tieneCebolla, tieneSalsa;
     private double precio;
+    private String tipoRelleno;
 
     // Constructor
-    public Taco(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa) {
+    public Taco(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
+            String tipoRelleno) {
         this.id = id;
         this.tipoTortilla = tipoTortilla;
         this.precio = precio;
         this.tieneCebolla = tieneCebolla;
         this.tieneSalsa = tieneSalsa;
+        this.tipoRelleno = tipoRelleno;
     }
 
     // GET: función de consultar datos (Getters)
+    public String getTipoRelleno() {
+        return tipoRelleno;
+    }
+
     public int getId() {
         return id;
     }
@@ -68,12 +75,10 @@ public abstract class Taco {// La clase abstracta de Taco
     }
 
     public void mostrarDescripcion() {
-        System.out.println("----------------------------------------------------");
         System.out.println("Tiene tortilla: " + tipoTortilla);
         System.out.println("Cebolla: " + (tieneCebolla ? "Si" : "No"));
         System.out.println("Salsa: " + (tieneSalsa ? "Si" : "No"));
         System.out.println("Precio: $" + precio);
-        System.out.println("----------------------------------------------------");
     }
 
     public abstract void prepararTaco();

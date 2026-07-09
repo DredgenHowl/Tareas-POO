@@ -110,7 +110,7 @@ public class Taqueria {
     public static void buscarTacoPorNombreOtipo(ArrayList<ArrayList<Taco>> matrizDeOrdenes, String nombreBuscar) {
         for (int i = 0; i < matrizDeOrdenes.size(); i++) {
             for (int j = 0; j < matrizDeOrdenes.get(i).size(); j++) {
-                if (matrizDeOrdenes.get(i).get(j).getClass().getSimpleName().equalsIgnoreCase(nombreBuscar)) {
+                if (matrizDeOrdenes.get(i).get(j).getTipoRelleno().equalsIgnoreCase(nombreBuscar)) {
                     System.out.println("Taco encontrado");
                     matrizDeOrdenes.get(i).get(j).mostrarDescripcion();
                 }

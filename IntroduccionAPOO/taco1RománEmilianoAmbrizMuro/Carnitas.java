@@ -6,7 +6,7 @@ public class Carnitas extends Taco implements Servible {
 
     public Carnitas(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
             String parte) {
-        super(id, tipoTortilla, precio, tieneCebolla, tieneSalsa);
+        super(id, tipoTortilla, precio, tieneCebolla, tieneSalsa, "Carnitas");
         this.parte = parte;
     }
 
@@ -20,11 +20,9 @@ public class Carnitas extends Taco implements Servible {
 
     @Override
     public void mostrarDescripcion() {
-        System.out.println("------------------------------------");
         System.out.println("Tipo de relleno: Carnitas");
         super.mostrarDescripcion();
         System.out.println("Parte de las carnitas: " + parte);
-        System.out.println("------------------------------------");
         System.out.println();
     }
 

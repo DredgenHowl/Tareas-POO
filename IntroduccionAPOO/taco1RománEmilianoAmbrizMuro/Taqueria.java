@@ -1,77 +1,87 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Taqueria {
+    public static void main(String[] args) throws DatosTacoInvalidosException {
 
-    static Scanner scanner = new Scanner(System.in);
-
-    public static void main(String[] args) {
-
-        // Lista simple de tacos
-        ArrayList<Taco> tacos = new ArrayList<>();
-        tacos.add(new Pastor(1, "Maiz", 25, false, true, true, "Normal"));
-        tacos.add(new Carnitas(2, "Maiz", 25, false, false, "Costilla"));
-        tacos.add(new Campechano(3, "Maiz", 27, true, true, "Bistec con Chorizo"));
-
-        // Ordenes con el ArrayList(Esto vendría siendo ya sea como ya todas las ordnes
-        // o la "Taqueria" o el acceso o creación de las ordenes de los clientes )
-        ArrayList<Taco> orden1 = new ArrayList<>();
-        ArrayList<Taco> orden2 = new ArrayList<>();
-        ArrayList<Taco> orden3 = new ArrayList<>();
-        ArrayList<Taco> orden4 = new ArrayList<>();
-        ArrayList<Taco> orden5 = new ArrayList<>();
-        ArrayList<Taco> orden6 = new ArrayList<>();
-
-        // Llenado de la orden 1
-        orden1.add(new Pastor(1, "Maiz", 25, false, true, true, "Normal"));
-        orden1.add(new Carnitas(2, "Maiz", 25, false, true, "Costilla"));
-
-        // Llenado de la orden 2
-        orden2.add(new Pastor(4, "Maiz", 25, true, false, true, "Normal"));
-
-        // Llenado de la orden 3
-        orden3.add(new Pastor(5, "Maiz", 25, true, true, true, "Normal"));
-        orden3.add(new Pastor(6, "Maiz", 25, true, false, true, "Normal"));
-        orden3.add(new Carnitas(7, "Maiz", 25, false, false, "Costilla"));
-        orden3.add(new Campechano(8, "Maiz", 25, true, true, "Bistec con Chorizo"));
-
-        // llenado de la orden 4
-        orden4.add(new Campechano(9, "Maiz", 25, false, true, "Bistec con chorizo"));
-        orden4.add(new Carnitas(10, "Maiz", 25, true, true, "Costilla"));
-
-        // llenado de la orden 5
-        orden5.add(new Pastor(11, "Maiz", 25, true, true, true, "Normal"));
-        orden5.add(new Pastor(12, "Maiz", 25, false, true, false, "Normal"));
-        orden5.add(new Campechano(13, "Maiz", 25, false, true, "Bistec con chorizo"));
-
-        // lenado de la orden 6
-        orden6.add(new Carnitas(14, "Maiz", 25, false, false, "Costilla"));
-        orden6.add(new Campechano(15, "Maiz", 25, false, false, "Bistec con Chorizo"));
-        orden6.add(new Pastor(16, "Maiz", 25, true, true, true, "Normal"));
-
-        // Matriz de listas/ordenes: Representa la taquerñia agrupando todas las ordenes
+        // Lista para almacenar todos los tacos que se lean del archivo
+        ArrayList<Taco> listaTacos = new ArrayList<>();
         ArrayList<ArrayList<Taco>> matrizDeOrdenes = new ArrayList<>();
-        matrizDeOrdenes.add(orden1);
-        matrizDeOrdenes.add(orden2);
-        matrizDeOrdenes.add(orden3);
-        matrizDeOrdenes.add(orden4);
-        matrizDeOrdenes.add(orden5);
-        matrizDeOrdenes.add(orden6);
 
-        // Llamado de Métodos
-        eliminarTacoPorId(matrizDeOrdenes, 2);
-        mostrarOrdenes(matrizDeOrdenes);
+        System.out.println("=====Cargando Proyecto Taqueria=====");
+        try {
 
-        buscarTacoPorId(matrizDeOrdenes, 4);
-        buscarTacoPorNombreOtipo(matrizDeOrdenes, "Pastor");
+            // Abrir y Leer el archivo
+            FileReader archivo = new FileReader("ordenes.txt");
+            BufferedReader lector = new BufferedReader(archivo);
+            String linea;
 
-        calcularTotal(matrizDeOrdenes);
+            while ((linea = lector.readLine()) != null) {
+                if (linea.trim().isEmpty())
+                    continue;
 
-        agregarTaco(matrizDeOrdenes, 2, new Pastor(0, "Maiz", 25, true, true, true, "Normal"));
-        actualizarId(matrizDeOrdenes);
-        mostrarOrdenes(matrizDeOrdenes);
+                // separamos la cadena cada que encuetra ";"
+                String[] datos = linea.split(";");
+
+                try {
+
+                    // Validar el ID, debe de ser un numero entero valido
+                    int id = Integer.parseInt(datos[0].trim());
+                    if (id <= 0) {
+                        throw new OrdenInvalidaException("El id no puede ser menor a 0");
+                    }
+
+                    String tipo = datos[1].trim();
+                    String tipoTortilla = datos[2].trim();
+                    double precio = Double.parseDouble(datos[3].trim());
+
+                    // Procesar según el taco (Polímorfismo)
+                    Taco taco = null;
+                    if (tipo.equalsIgnoreCase("Pastor")) {
+
+                        boolean tieneCebolla = Boolean.parseBoolean(datos[4].trim());
+                        boolean tieneSalsa = Boolean.parseBoolean(datos[5].trim());
+                        taco = new Pastor(id, tipoTortilla, precio, tieneCebolla, tieneSalsa, true, "Tradicional");
+                    } else if (tipo.equalsIgnoreCase("Carnitas")) {
+                        boolean tieneCebolla = Boolean.parseBoolean(datos[4].trim());
+                        String parte = datos[5].trim();
+                        taco = new Carnitas(id, tipoTortilla, precio, tieneCebolla, true, parte);
+                    } else if (tipo.equalsIgnoreCase("Campechano")) {
+                        boolean tieneCebolla = Boolean.parseBoolean(datos[4].trim());
+                        String combinacion = datos[5].trim();
+                        taco = new Campechano(id, tipoTortilla, precio, tieneCebolla, true, combinacion);
+                    } else {
+                        throw new TacoNoEncontradoException("El tipo de taco " + tipo + " no se ecnuentra en el menú");
+                    }
+                    // Si pasa todas las validaciones se agrega
+                    listaTacos.add(taco);
+                } catch (DatosTacoInvalidosException | TacoNoEncontradoException | OrdenInvalidaException e) {
+                    System.out.println("Error en el registro " + e.getMessage());
+                } catch (NumberFormatException e) {
+                    System.out.println("Error de formato en números " + e.getMessage());
+                }
+            }
+
+            lector.close();
+            System.out.println("\n¡Archivo leido correctamente!\n");
+        } catch (IOException e) {
+            System.out.println("Error al abrir o leer el archivo de 'ordenes.txt' ");
+        }
+
+        if (!listaTacos.isEmpty()) {
+            ArrayList<Taco> ordenInicial = new ArrayList<>(listaTacos);
+            matrizDeOrdenes.add(ordenInicial);
+        }
+
+        // Mostrar Descripción de
+        System.out.println("====Regristro de Taco en la orden====");
+        for (Taco t : listaTacos) {
+            t.mostrarDescripcion();
+        }
     }
 
     // Método para eliminar un taco dentro de la matriz
@@ -93,6 +103,7 @@ public class Taqueria {
         for (int i = 0; i < matrizDeOrdenes.size(); i++) {
             for (int j = 0; j < matrizDeOrdenes.get(i).size(); j++) {
                 if (matrizDeOrdenes.get(i).get(j).getId() == idBuscar) {
+                    System.out.println("----------------------------------");
                     System.out.println("Taco encontrado en orden: " + (i + 1));
                     matrizDeOrdenes.get(i).get(j).mostrarDescripcion();
                     return;
@@ -103,15 +114,12 @@ public class Taqueria {
     }
 
     // Método para buscar un taco por su Nombre o tipo
-    // El "getClass()" sirve para obeter toda la información de la clase a la que
-    // pertence un objeto
-    // El "getSimpleName()" es un método ya predefinido que lo voy a juntar con el
-    // método "getClass()" y su función es extraer el nombre de esa clase
     public static void buscarTacoPorNombreOtipo(ArrayList<ArrayList<Taco>> matrizDeOrdenes, String nombreBuscar) {
         for (int i = 0; i < matrizDeOrdenes.size(); i++) {
             for (int j = 0; j < matrizDeOrdenes.get(i).size(); j++) {
                 if (matrizDeOrdenes.get(i).get(j).getTipoRelleno().equalsIgnoreCase(nombreBuscar)) {
-                    System.out.println("Taco encontrado");
+                    System.out.println("-----------------------------------------");
+                    System.out.println("Taco encontrado en orden: " + (i + 1));
                     matrizDeOrdenes.get(i).get(j).mostrarDescripcion();
                 }
             }
@@ -120,31 +128,28 @@ public class Taqueria {
 
     // Método para mostrar todas las ordenes con el detalle de cada taco de la orden
     public static void mostrarOrdenes(ArrayList<ArrayList<Taco>> matrizDeOrdenes) {
+        double totalGeneral = 0;
         for (int i = 0; i < matrizDeOrdenes.size(); i++) {
             System.out.println("--------------------------------------------------");
             System.out.println("Orden: " + (i + 1));
             System.out.println("Numero de tacos en la orden: " + matrizDeOrdenes.get(i).size());
             System.out.println("--------------------------------------------------");
-            for (int j = 0; j < matrizDeOrdenes.get(i).size(); j++) {
-                System.out.println("Taco no. " + (j + 1));
-                matrizDeOrdenes.get(i).get(j).prepararTaco();
-                matrizDeOrdenes.get(i).get(j).mostrarDescripcion();
-            }
-        }
-    }
-
-    // Método para calcular el total de cada orden y el total general de la Taquería
-    public static void calcularTotal(ArrayList<ArrayList<Taco>> matrizDeOrdenes) {
-        double totalGeneral = 0;
-        for (int i = 0; i < matrizDeOrdenes.size(); i++) {
             double totalOrden = 0;
             for (int j = 0; j < matrizDeOrdenes.get(i).size(); j++) {
+                System.out.println("Taco no. " + (j + 1));
+                matrizDeOrdenes.get(i).get(j).mostrarDescripcion();
+                matrizDeOrdenes.get(i).get(j).prepararTaco();
+                matrizDeOrdenes.get(i).get(j).servir();
+                matrizDeOrdenes.get(i).get(j).empacar();
+                matrizDeOrdenes.get(i).get(j).cobrarTaco();
+                System.out.println();
                 totalOrden += matrizDeOrdenes.get(i).get(j).getPrecio();
             }
-            System.out.println("El total de la orden no. " + (i + 1) + "es: $" + totalOrden);
             totalGeneral += totalOrden;
+            System.out.println("El total de la orden " + (i + 1) + "es: $" + totalOrden);
         }
-        System.out.println("El total General de la taquería es: $ " + totalGeneral);
+        System.out.println("-------------------------------");
+        System.out.println("el total general es: $" + totalGeneral);
     }
 
     // Métodoo para actualzar los ids de los tacos

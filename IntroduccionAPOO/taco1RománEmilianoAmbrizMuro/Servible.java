@@ -4,7 +4,7 @@ public interface Servible {// Creo la "clase" de la interface y los métodos que
 
     public void servir();// primer método de la interface para servir el taco
 
-    void agregarComplemento(String complemento);// segundo método de la interface para agregarle un complemento al taco
+    public void empacar();// tercer método de la interface para empacar el taco
 
-    void empacar();// tercer método de la interface para empacar el taco
+    public void cobrarTaco();
 }

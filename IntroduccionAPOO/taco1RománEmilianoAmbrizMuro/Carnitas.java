@@ -4,9 +4,12 @@ public class Carnitas extends Taco implements Servible {
 
     private String parte;
 
-    public Carnitas(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
-            String parte) {
+    public Carnitas(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa, String parte)
+            throws DatosTacoInvalidosException {
         super(id, tipoTortilla, precio, tieneCebolla, tieneSalsa, "Carnitas");
+        if (parte == null || parte.trim().isEmpty()) {
+            throw new DatosTacoInvalidosException("El tipo de parte para el taco de carnitas es obligatorio");
+        }
         this.parte = parte;
     }
 
@@ -38,13 +41,13 @@ public class Carnitas extends Taco implements Servible {
     }
 
     @Override
-    public void agregarComplemento(String complemento) {
-        System.out.println("Se ha agregado " + complemento + "cómo complemento al taco de Carnitas");
+    public void empacar() {
+        System.out.println("Se ha empacado el taco de carnitas");
     }
 
     @Override
-    public void empacar() {
-        System.out.println("Se ha empacado el taco de carnitas");
+    public void cobrarTaco() {
+        System.out.println("Se ha cobrado el taco");
     }
 
 }

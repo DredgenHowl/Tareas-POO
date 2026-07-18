@@ -10,13 +10,28 @@ public abstract class Taco {// La clase abstracta de Taco
 
     // Constructor
     public Taco(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
-            String tipoRelleno) {
+            String tipoRelleno) throws DatosTacoInvalidosException {
+
+        validarDatos(id, precio);
+
         this.id = id;
         this.tipoTortilla = tipoTortilla;
         this.precio = precio;
         this.tieneCebolla = tieneCebolla;
         this.tieneSalsa = tieneSalsa;
         this.tipoRelleno = tipoRelleno;
+    }
+
+    // Método privado para validar los Datos, usando la excepción de
+    // DatosTacoInvalidosException
+    public void validarDatos(int id, double precio) throws DatosTacoInvalidosException {
+        if (id <= 0) {
+            throw new DatosTacoInvalidosException("El id de " + id + " debe de ser mayor a cero");
+        }
+        if (precio <= 0) {
+            throw new DatosTacoInvalidosException("El precio de $ " + precio + " debe de ser mayor a cero");
+        }
+
     }
 
     // GET: función de consultar datos (Getters)
@@ -82,4 +97,16 @@ public abstract class Taco {// La clase abstracta de Taco
     }
 
     public abstract void prepararTaco();
+
+    public void servir() {
+
+    }
+
+    public void empacar() {
+
+    }
+
+    public void cobrar() {
+
+    }
 }

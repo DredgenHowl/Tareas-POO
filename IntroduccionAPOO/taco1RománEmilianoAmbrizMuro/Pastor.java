@@ -7,8 +7,11 @@ public class Pastor extends Taco implements Servible {
     private String tipoAdobo;
 
     public Pastor(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
-            boolean tienePiña, String tipoAdobo) {
+            boolean tienePiña, String tipoAdobo) throws DatosTacoInvalidosException {
         super(id, tipoTortilla, precio, tieneCebolla, tieneSalsa, "Pastor");
+        if (tipoAdobo == null || tipoAdobo.trim().isEmpty()) {
+            throw new DatosTacoInvalidosException("El tipo de Adobo para el taco al Pastor es obligatorio");
+        }
         this.tienePiña = tienePiña;
         this.tipoAdobo = tipoAdobo;
     }
@@ -46,12 +49,12 @@ public class Pastor extends Taco implements Servible {
     }
 
     @Override
-    public void agregarComplemento(String complemento) {
-        System.out.println("Se ha agregado " + complemento + "cómo complemento al taco de pastor");
+    public void empacar() {
+        System.out.println("Se ha empacado el taco de pastor");
     }
 
     @Override
-    public void empacar() {
-        System.out.println("Se ha empacado el taco de pastor");
+    public void cobrarTaco() {
+        System.out.println("Se ha cobrado el taco");
     }
 }

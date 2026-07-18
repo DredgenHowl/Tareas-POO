@@ -5,8 +5,11 @@ public class Campechano extends Taco implements Servible {
     private String combinacion;
 
     public Campechano(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
-            String combinacion) {
+            String combinacion) throws DatosTacoInvalidosException {
         super(id, tipoTortilla, precio, tieneCebolla, tieneSalsa, "Campechano");
+        if (combinacion == null || combinacion.trim().isEmpty()) {
+            throw new DatosTacoInvalidosException("El tipo de combinación para el taco campechano es obligatorio");
+        }
         this.combinacion = combinacion;
     }
 
@@ -35,12 +38,12 @@ public class Campechano extends Taco implements Servible {
     }
 
     @Override
-    public void agregarComplemento(String complemento) {
-        System.out.println("Se ha agregado " + complemento + "cómo complemento al taco Campechano");
+    public void empacar() {
+        System.out.println("Se ha empacado el taco Campechano");
     }
 
     @Override
-    public void empacar() {
-        System.out.println("Se ha empacado el taco Campechano");
+    public void cobrarTaco() {
+        System.out.println("Se ha cobrado el taco");
     }
 }

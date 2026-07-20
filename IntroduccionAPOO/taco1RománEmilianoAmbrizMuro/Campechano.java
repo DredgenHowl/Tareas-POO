@@ -1,6 +1,6 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
-public class Campechano extends Taco implements Servible {
+public class Campechano extends Taco{
 
     private String combinacion;
 

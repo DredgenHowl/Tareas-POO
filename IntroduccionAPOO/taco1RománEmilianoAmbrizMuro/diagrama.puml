@@ -3,7 +3,6 @@
 skinparam classAttributeIconSize 0
 
 class Taqueria {
-  + {static} scanner: Scanner
   + {static} main(args: String[]): void
   + {static} eliminarTacoPorId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, idEliminar: int): void
   + {static} buscarTacoPorId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, idBuscar: int): void
@@ -11,19 +10,19 @@ class Taqueria {
   + {static} mostrarOrdenes(matrizDeOrdenes: ArrayList<ArrayList<Taco>>): void
   + {static} actualizarId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>): void
   + {static} agregarTaco(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, numeroOrden: int, nuevoTaco: Taco): void
+  + {static} guardarReporteFinal(matrizDeOrdenes: ArrayList<ArrayList<Taco>>): void
 }
 
-class Taco {
+abstract class Taco {
   - id: int
   - tipoTortilla: String
   - tieneCebolla: boolean
   - tieneSalsa: boolean
   - precio: double
+  - tipoRelleno: String
   
-  + Taco(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean)
-  + Taco(tipoTortilla: String)
-  + Taco()
-  
+  + Taco(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, tipoRelleno: String)
+  + validarDatos(id: int, precio: double): void
   + getId(): int
   + setId(id: int): void
   + getTipoTortilla(): String
@@ -34,16 +33,15 @@ class Taco {
   + setTieneCebolla(tieneCebolla: boolean): void
   + isTieneSalsa(): boolean
   + setTieneSalsa(tieneSalsa: boolean): void
+  + getTipoRelleno(): String
   
   + agregarSalsa(): void
   + quitarCebolla(): void
   + mostrarDescripcion(): void
-
-  +prepararTaco(): void
-
-  +servir(): void
-  +empacar(): void
-  +cobrar(): void
+  + {abstract} prepararTaco(): void
+  + servir(): void
+  + empacar(): void
+  + cobrarTaco(): void
 }
 
 class Pastor {
@@ -51,14 +49,14 @@ class Pastor {
   - tipoAdobo: String
   
   + Pastor(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, tienePiña: boolean, tipoAdobo: String)
-  + getTienePiña(): boolean
+  + isTienePiña(): boolean
   + agregarPiña(): void
   + getTipoAdobo(): String
   + mostrarDescripcion(): void
-  +prepararTaco(): void
-  +servir(): void
-  +empacar(): void
-  +cobrar(): void
+  + prepararTaco(): void
+  + servir(): void
+  + empacar(): void
+  + cobrarTaco(): void
 }
 
 class Carnitas {
@@ -66,12 +64,12 @@ class Carnitas {
   
   + Carnitas(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, parte: String)
   + getParte(): String
-  + cambiarParte(parteCarnitas: String): void
+  + cambiarParte(parte: String): void
   + mostrarDescripcion(): void
-  +prepararTaco(): void
-  +servir(): void
-  +empacar(): void
-  +cobrar(): void
+  + prepararTaco(): void
+  + servir(): void
+  + empacar(): void
+  + cobrarTaco(): void
 }
 
 class Campechano {
@@ -80,28 +78,27 @@ class Campechano {
   + Campechano(id: int, tipoTortilla: String, precio: double, tieneCebolla: boolean, tieneSalsa: boolean, combinacion: String)
   + cambiarCombinacion(combinacion: String): void
   + mostrarDescripcion(): void
-  +prepararTaco(): void
-  +servir(): void
-  +empacar(): void
-  +cobrar(): void 
+  + prepararTaco(): void
+  + servir(): void
+  + empacar(): void
+  + cobrarTaco(): void 
 }
 
-' Relación de Agregación: Taqueria maneja listas anidadas (ArrayList de ArrayList) de Taco
+interface Servible <<interface>> {
+  + servir(): void
+  + empacar(): void
+  + cobrarTaco(): void
+}
+
+' Relación de Agregación: La Taquería maneja las órdenes compuestas por Tacos
 Taqueria "1" o-- "*" Taco : "gestiona a través de\nmatrizDeOrdenes (ArrayList)"
 
-' Relaciones de Herencia (extends)
+' Relación de Implementación: La clase abstracta implementa el contrato de la interfaz
+Taco ..|> Servible
+
+' Relaciones de Herencia: Las clases hijas heredan de Taco
 Pastor --|> Taco
 Carnitas --|> Taco
 Campechano --|> Taco
-
-interface Servible <<interface>>{
-  +servir(): void
-  +empacar(): void
-  +cobrar(): void
-}
-
-Pastor --|> Servible
-Carnitas --|> Servible
-Campechano --|> Servible
 
 @enduml

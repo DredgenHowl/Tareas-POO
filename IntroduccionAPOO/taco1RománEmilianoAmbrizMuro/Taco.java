@@ -1,6 +1,7 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
-public abstract class Taco {// La clase abstracta de Taco
+// Agregamos el "implements Servible" para que la estructura cumpla formalmente con la interfaz
+public abstract class Taco implements Servible {
 
     private int id;
     private String tipoTortilla;
@@ -31,7 +32,6 @@ public abstract class Taco {// La clase abstracta de Taco
         if (precio <= 0) {
             throw new DatosTacoInvalidosException("El precio de $ " + precio + " debe de ser mayor a cero");
         }
-
     }
 
     // GET: función de consultar datos (Getters)
@@ -51,7 +51,7 @@ public abstract class Taco {// La clase abstracta de Taco
         return precio;
     }
 
-    public boolean isTieneCebolla() {// boolean empiezan con is
+    public boolean isTieneCebolla() {
         return tieneCebolla;
     }
 
@@ -80,12 +80,12 @@ public abstract class Taco {// La clase abstracta de Taco
         this.tieneSalsa = tieneSalsa;
     }
 
-    // M{etodos:Cambian el estado del objeto
-    public void agregarSalsa() {// método para agregar salsa
+    // Métodos: Cambian el estado del objeto
+    public void agregarSalsa() {
         this.tieneSalsa = true;
     }
 
-    public void quitarCebolla() {// método para quitar cebolla
+    public void quitarCebolla() {
         this.tieneCebolla = false;
     }
 
@@ -98,15 +98,19 @@ public abstract class Taco {// La clase abstracta de Taco
 
     public abstract void prepararTaco();
 
+    // Implementamos formalmente los métodos de la interfaz Servible con @Override
+    @Override
     public void servir() {
-
+        System.out.println("Sirviendo el taco de " + tipoRelleno + " en el plato.");
     }
 
+    @Override
     public void empacar() {
-
+        System.out.println("Empacando el taco de " + tipoRelleno + " para llevar.");
     }
 
-    public void cobrar() {
-
+    @Override
+    public void cobrarTaco() {
+        System.out.println("Cobrando taco... Precio: $" + precio);
     }
 }

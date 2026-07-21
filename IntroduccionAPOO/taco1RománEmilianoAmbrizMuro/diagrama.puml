@@ -4,6 +4,7 @@ skinparam classAttributeIconSize 0
 
 class Taqueria {
   + {static} main(args: String[]): void
+  + {static} crearArchivoOrdenesObligatorio(): void
   + {static} eliminarTacoPorId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, idEliminar: int): void
   + {static} buscarTacoPorId(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, idBuscar: int): void
   + {static} buscarTacoPorNombreOtipo(matrizDeOrdenes: ArrayList<ArrayList<Taco>>, nombreBuscar: String): void
@@ -103,10 +104,10 @@ class TacoNoEncontradoException <<exception>> {
   + TacoNoEncontradoException(mensaje: String)
 }
 
-' Relación de Agregación
+' Relación de Agregación: La Taquería maneja la matriz bidimensional de Tacos
 Taqueria "1" o-- "*" Taco : "gestiona a través de\nmatrizDeOrdenes (ArrayList)"
 
-' Relación de Implementación
+' Relación de Implementación: La clase abstracta implementa el contrato de la interfaz
 Taco ..|> Servible
 
 ' Relaciones de Herencia (extends)
@@ -114,7 +115,7 @@ Pastor --|> Taco
 Carnitas --|> Taco
 Campechano --|> Taco
 
-' Relaciones de las Excepciones (Indica qué clases las usan/lanzan)
+' Relaciones de las Excepciones (Indica qué clases las usan o lanzan)
 Taco ..> DatosTacoInvalidosException : "<<throws>>"
 Pastor ..> DatosTacoInvalidosException : "<<throws>>"
 Carnitas ..> DatosTacoInvalidosException : "<<throws>>"

@@ -9,11 +9,9 @@ public abstract class Taco implements Servible {
     private double precio;
     private String tipoRelleno;
 
-    // Constructor
+    // Constructor Corregido: Asigna los datos antes de validarlos
     public Taco(int id, String tipoTortilla, double precio, boolean tieneCebolla, boolean tieneSalsa,
             String tipoRelleno) throws DatosTacoInvalidosException {
-
-        validarDatos(id, precio);
 
         this.id = id;
         this.tipoTortilla = tipoTortilla;
@@ -21,20 +19,27 @@ public abstract class Taco implements Servible {
         this.tieneCebolla = tieneCebolla;
         this.tieneSalsa = tieneSalsa;
         this.tipoRelleno = tipoRelleno;
+
+        // Ahora que los atributos ya están asignados, la validación funcionará correctamente
+        validarDatos(id, precio);
     }
 
-    // Método privado para validar los Datos, usando la excepción de
-    // DatosTacoInvalidosException
+    // Método para validar los Datos, usando la excepción de DatosTacoInvalidosException
     public void validarDatos(int id, double precio) throws DatosTacoInvalidosException {
         if (id <= 0) {
             throw new DatosTacoInvalidosException("El id de " + id + " debe de ser mayor a cero");
         }
-        if (precio <= 0) {
-            throw new DatosTacoInvalidosException("El precio de $ " + precio + " debe de ser mayor a cero");
+        if (precio <= 0 || precio > 500) { // Validación de datos coherentes para un taco
+            throw new DatosTacoInvalidosException(
+                    "El precio de $ " + precio + " no es válido (debe ser entre $1 y $500)");
+        }
+        if (this.tipoTortilla == null
+                || (!this.tipoTortilla.equalsIgnoreCase("Maíz") && !this.tipoTortilla.equalsIgnoreCase("Harina"))) {
+            throw new DatosTacoInvalidosException("El tipo de tortilla debe ser 'Maíz' o 'Harina'");
         }
     }
 
-    // GET: función de consultar datos (Getters)
+    // "Métodos" para obetener la información de un dato privado (Solo obtener la información, mas no modificarla)
     public String getTipoRelleno() {
         return tipoRelleno;
     }
@@ -59,7 +64,7 @@ public abstract class Taco implements Servible {
         return tieneSalsa;
     }
 
-    // Note: Método para establecer/modificar un Id (Setters)
+    // "Métodos" para modificar algun dato que es de tipo private 
     public void setId(int id) {
         this.id = id;
     }
@@ -98,7 +103,7 @@ public abstract class Taco implements Servible {
 
     public abstract void prepararTaco();
 
-    // Implementamos formalmente los métodos de la interfaz Servible con @Override
+    // Implemento los métodos de la Interfaz 
     @Override
     public void servir() {
         System.out.println("Sirviendo el taco de " + tipoRelleno + " en el plato.");

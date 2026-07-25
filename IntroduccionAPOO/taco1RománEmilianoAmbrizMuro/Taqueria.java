@@ -1,6 +1,6 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
-// Traemos las herramientas de Java para manejar listas y leer/guardar archivos de texto
+// Los Imports para leer, escribir, el de la excepción de entrada y salida, y el arreglo dinámico 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileReader;
@@ -12,8 +12,7 @@ public class Taqueria {
 
     public static void main(String[] args) {
 
-        // Aquí guardamos todas las órdenes. Es una lista de listas: la principal son
-        // las órdenes y las de adentro son los tacos de cada orden
+        // Aquí guardamos todas las órdenes. Es una lista de listas: la principal son las órdenes y las de adentro son los tacos de cada orden
         ArrayList<ArrayList<Taco>> matrizDeOrdenes = new ArrayList<>();
 
         System.out.println("===== Iniciando Proyecto Taqueria =====");
@@ -31,8 +30,7 @@ public class Taqueria {
             // Recorremos el archivo renglón por renglón
             while ((linea = lector.readLine()) != null) {
                 // Si la línea está vacía, nos la saltamos
-                if (linea.trim().isEmpty())
-                    continue;
+                if (linea.trim().isEmpty())continue;
 
                 // Separamos los datos de cada taco buscando los puntos y comas (;)
                 String[] datos = linea.split(";");

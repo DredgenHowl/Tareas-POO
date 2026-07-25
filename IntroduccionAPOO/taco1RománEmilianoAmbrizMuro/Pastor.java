@@ -1,6 +1,6 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
-public class Pastor extends Taco{
+public class Pastor extends Taco implements Servible{
 
     private boolean tienePiña;
 

@@ -1,23 +1,12 @@
-==================================================
-         REPORTE FINAL DE VENTAS TAQUERÍA         
-==================================================
+=== REPORTE DE CIERRE DE CAJA ===
+Orden 1
+  - Carnitas ($30.0)
+Total Orden: $30.0
 
-Orden: 1
-Número de tacos en la orden: 3
---------------------------------------------------
-  - Taco No. 1 [ID: 1] Tipo: Carnitas | Precio: $42.0
-  - Taco No. 2 [ID: 2] Tipo: Campechano | Precio: $55.0
-  - Taco No. 3 [ID: 3] Tipo: Pastor | Precio: $40.0
-Total de la orden 1: $137.0
-==================================================
+Orden 2
+  - Campechano ($45.0)
+  - Pastor ($25.0)
+  - Pastor ($35.0)
+Total Orden: $105.0
 
-Orden: 2
-Número de tacos en la orden: 1
---------------------------------------------------
-  - Taco No. 1 [ID: 4] Tipo: Pastor | Precio: $25.0
-Total de la orden 2: $25.0
-==================================================
-
---------------------------------------------------
-TOTAL GENERAL DE VENTAS: $162.0
---------------------------------------------------
+TOTAL DE VENTAS NETAS: $135.0

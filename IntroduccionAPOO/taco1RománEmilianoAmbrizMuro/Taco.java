@@ -1,7 +1,7 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
 // Agregamos el "implements Servible" para que la estructura cumpla formalmente con la interfaz
-public abstract class Taco implements Servible {
+public abstract class Taco  {
 
     private int id;
     private String tipoTortilla;
@@ -29,9 +29,9 @@ public abstract class Taco implements Servible {
         if (id <= 0) {
             throw new DatosTacoInvalidosException("El id de " + id + " debe de ser mayor a cero");
         }
-        if (precio <= 0 || precio > 500) { // Validación de datos coherentes para un taco
+        if (precio <= 0 || precio > 50) { // Validación de datos coherentes para un taco
             throw new DatosTacoInvalidosException(
-                    "El precio de $ " + precio + " no es válido (debe ser entre $1 y $500)");
+                    "El precio de $ " + precio + " no es válido (debe ser entre $1 y $50)");
         }
         if (this.tipoTortilla == null
                 || (!this.tipoTortilla.equalsIgnoreCase("Maíz") && !this.tipoTortilla.equalsIgnoreCase("Harina"))) {

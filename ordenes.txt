@@ -1,4 +1,4 @@
-1;PASTOR;Harina;45.5;true;true
-2;CARNITAS;Maíz;42.0;false;Maciza
-3;CAMPECHANO;Maíz;55.0;true;Chorizo-Bistec
-4;PASTOR;Maíz;40.0;false;false
+1;1;Pastor;Maíz;25.0;true;true
+1;2;Carnitas;Maíz;30.0;false;Maciza
+2;3;Campechano;Harina;45.0;true;Chorizo-Bistec
+2;4;Pastor;Maíz;25.0;false;false

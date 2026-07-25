@@ -1,6 +1,6 @@
 package IntroduccionAPOO.taco1RománEmilianoAmbrizMuro;
 
-public class Carnitas extends Taco{
+public class Carnitas extends Taco implements Servible{
 
     private String parte;
 
